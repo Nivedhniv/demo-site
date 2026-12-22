@@ -7,7 +7,7 @@ A simple Reddit-style home page built with HTML, CSS and vanilla JavaScript. Thi
 - Sticky top bar with an "Ask anything" box (visual only)
 - Sidebar with Home, Popular, News, Explore and Communities (visual only)
 - Scrollable feed with five image posts
-- Like / unlike button with a counter
+- Like button with a counter
 - Light and dark mode, remembered using `localStorage`
 
 ## Project Structure
