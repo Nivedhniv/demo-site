@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base target="_top">
 
   <style>
@@ -8,29 +10,29 @@
       --bg: #f5f5f5;
       --card: #ffffff;
       --text: #222222;
-      --items:#fcfcfca9;
+      --items: #fcfcfca9;
       --secondary: #777777;
       --border: #dddddd;
       --accent: #ff4500;
     }
 
-  body.dark {
+    body.dark {
       --bg: #111111;
       --card: #222222;
-      --items:#fcfcfca9;
+      --items: #fcfcfca9;
       --text: #eeeeee;
       --secondary: #aaaaaa;
       --border: #444444;
       --accent: #ff5722;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      padding: 0px;
+      padding: 0;
       font-family: Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -41,17 +43,40 @@
       background: var(--card);
       border-bottom: 1px solid var(--border);
       padding: 15px 30px;
-      display: flex;
-      gap:20px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 20px;
       align-items: center;
       position: sticky;
       top: 0;
+      z-index: 10;
     }
 
     .logo {
       color: var(--accent);
       font-size: 24px;
       font-weight: bold;
+      justify-self: start;
+    }
+
+    .ai {
+      justify-self: center;
+      width: 300px;
+      display: flex;
+      align-items: center;
+      border-radius: 30px;
+      border: 1px solid var(--accent);
+      padding: 10px;
+      box-shadow: 0 0 5px rgba(255, 69, 0, 0.75);
+    }
+
+    .ai span {
+      text-align: center;
+      flex: 1;
+    }
+
+    nav button {
+      justify-self: end;
     }
 
     button {
@@ -75,44 +100,15 @@
 
     main {
       display: flex;
-      width: fit-content;
+      flex: 1;
+      min-width: 0;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       padding: 18px;
-      height:100vh ;
-    }
-
-    .username {
-      font-weight: bold;
-    }
-
-    .timestamp {
-      color: var(--secondary);
-      font-size: 12px;
-      margin-top: 4px;
-    }
-
-    .content {
-      line-height: 1.6;
-      margin: 18px 0;
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-    }
-
-    .actions button:hover {
-      background: var(--border);
-    }
-
-    .liked {
-      background-color: var(--accent);
+      min-height: 100vh;
     }
 
     .sidebar-item {
@@ -123,65 +119,64 @@
       cursor: pointer;
     }
 
+    .sidebar-item img {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
     .sidebar-item:hover {
       background: var(--border);
     }
 
-    
-    .btns{
-      display:flex;
+    .btns {
+      display: flex;
       gap: 10px;
+      margin-top: 10px;
     }
-    .btns button{
+
+    .btns button {
       width: fit-content;
       border-radius: 100px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .post{
-      padding: 10px;
-      gap: 10px;
+
+    .btns img {
+      width: 20px;
+      height: 20px;
     }
-    #feed{
+
+    .post {
+      padding: 10px;
+    }
+
+    #feed {
+      width: 100%;
       height: 100vh;
-      overflow-y: scroll;
+      overflow-y: auto;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 600px;
     }
-    h2{
-      margin-bottom: 0px;
+
+    h2 {
+      margin: 8px 0 12px;
     }
-    .post img{
+
+    .post-media {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
       border-radius: 10px;
+      background: var(--border);
     }
-    nav {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    padding: 15px 30px;
-    gap: 20px;
-}
 
-.logo {
-    justify-self: start;
-}
-
-.ai {
-    justify-self: center;
-    width: 300px;
-    display: flex;
-    align-items: center;
-    border-radius: 30px;
-     border: 1px solid var(--accent);
-      padding: 10px;
-      box-shadow: 0px 0px 5px 0px rgba(255,69,0,0.75);
-}
-.ai span {
-  text-align: center;
-  flex: 1;
-}
-nav button {
-    justify-self: end;
-}
+    .liked {
+      background-color: var(--accent);
+    }
   </style>
 </head>
 
@@ -189,67 +184,146 @@ nav button {
 
   <nav>
     <div class="logo">reddit</div>
-    <div class="ai"><img src="assets/image.png" width="30px"><span>Ask anything</span></div>
+    <div class="ai">
+      <img src="assets/image.png" width="30" height="30" decoding="async" alt="">
+      <span>Ask anything</span>
+    </div>
   </nav>
 
   <div class="layout">
 
     <aside class="card">
-      <div class="sidebar-item"><img src="assets/home_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"> Home</div>
-      <div class="sidebar-item"><img src="assets/whatshot_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"> Popular</div>
-      <div class="sidebar-item"><img src="assets/news_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"> News</div>
-      <div class="sidebar-item"><img src="assets/explore_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"> Explore</div>
-      <div class="sidebar-item"><img src="assets/add_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"> Communities</div>
-      <div class="sidebar-item"><button id="themeToggle"> Dark mode</button></div>
-      
+      <div class="sidebar-item"><img src="assets/home_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" width="24" height="24" decoding="async" alt=""> Home</div>
+      <div class="sidebar-item"><img src="assets/whatshot_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" width="24" height="24" decoding="async" alt=""> Popular</div>
+      <div class="sidebar-item"><img src="assets/news_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" width="24" height="24" decoding="async" alt=""> News</div>
+      <div class="sidebar-item"><img src="assets/explore_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" width="24" height="24" decoding="async" alt=""> Explore</div>
+      <div class="sidebar-item"><img src="assets/add_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" width="24" height="24" decoding="async" alt=""> Communities</div>
+      <div class="sidebar-item"><button id="themeToggle" type="button">Dark mode</button></div>
     </aside>
 
     <main>
       <div id="feed">
         <div class="post">
-          <span  style="font-weight: bold;">r/wallpapers</span><span style="padding: 10px;">3hr ago</span>
-          <h2>New wallpaper this week</h3>
-          <br>
-          <img src="images/gradient-background-3840x2160-9837.png" width="100%"/>
-          <div class="btns"><button id="likebtn1" onclick="like('count1','likebtn1',0)""> <img src="assets/thumb_up_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg">  <span id="count1">0</span></button><button>Comment</button><button>repost</button><button>Share</button></div>
+          <span style="font-weight: bold;">r/wallpapers</span><span style="padding: 10px;">3hr ago</span>
+          <h2>New wallpaper this week</h2>
+          <img
+            class="post-media"
+            src="images/gradient-background-3840x2160-9837.png"
+            width="3840"
+            height="2160"
+            decoding="async"
+            fetchpriority="high"
+            alt="Gradient wallpaper"
+          >
+          <div class="btns">
+            <button id="likebtn1" type="button" onclick="like('count1','likebtn1',0)">
+              <img src="assets/thumb_up_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" width="20" height="20" decoding="async" alt="">
+              <span id="count1">0</span>
+            </button>
+            <button type="button">Comment</button>
+            <button type="button">repost</button>
+            <button type="button">Share</button>
+          </div>
         </div>
         <hr>
-        <div class="post">
-          <span  style="font-weight: bold;">r/Linuxmint</span><span style="padding: 10px;">20min ago</span>
-          <h2>My Linux Mint Ricing</h3>
-          <br>
-          <img src="images/linux.png" width="100%"/>
-          <div class="btns"><button id="likebtn2" onclick="like('count2','likebtn2',1)""> <img src="assets/thumb_up_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg">  <span id="count2">0</span></button><button>Comment</button><button>repost</button><button>Share</button></div>
-        </div>
 
+        <div class="post">
+          <span style="font-weight: bold;">r/Linuxmint</span><span style="padding: 10px;">20min ago</span>
+          <h2>My Linux Mint Ricing</h2>
+          <img
+            class="post-media"
+            src="images/linux.png"
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+            fetchpriority="low"
+            alt="Linux Mint desktop customization"
+          >
+          <div class="btns">
+            <button id="likebtn2" type="button" onclick="like('count2','likebtn2',1)">
+              <img src="assets/thumb_up_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" width="20" height="20" decoding="async" alt="">
+              <span id="count2">0</span>
+            </button>
+            <button type="button">Comment</button>
+            <button type="button">repost</button>
+            <button type="button">Share</button>
+          </div>
+        </div>
         <hr>
 
         <div class="post">
           <span style="font-weight: bold;">r/wallpapers</span><span style="padding: 10px;">3hr ago</span>
-          <h2>Modern wallpaper</h3>
-          <br>
-          <img src="images/microsoft-design-3840x2160-26028.jpg" width="100%"/>
-          <div class="btns"><button id="likebtn3" onclick="like('count3','likebtn3',2)""> <img src="assets/thumb_up_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg">  <span id="count3">0</span></button><button>Comment</button><button>repost</button><button>Share</button></div>
+          <h2>Modern wallpaper</h2>
+          <img
+            class="post-media"
+            src="images/microsoft-design-3840x2160-26028.jpg"
+            width="3840"
+            height="2160"
+            loading="lazy"
+            decoding="async"
+            fetchpriority="low"
+            alt="Modern wallpaper"
+          >
+          <div class="btns">
+            <button id="likebtn3" type="button" onclick="like('count3','likebtn3',2)">
+              <img src="assets/thumb_up_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" width="20" height="20" decoding="async" alt="">
+              <span id="count3">0</span>
+            </button>
+            <button type="button">Comment</button>
+            <button type="button">repost</button>
+            <button type="button">Share</button>
+          </div>
         </div>
-
         <hr>
 
         <div class="post">
           <span style="font-weight: bold;">r/Windows</span><span style="padding: 10px;">1hr ago</span>
-          <h2>Windows Vista Wallpaper reimagined</h3>
-          <br>
-          <img src="images/RDT_20260523_2259156403615149957293347.jpg" width="100%"/>
-          <div class="btns"><button id="likebtn4" onclick="like('count4','likebtn4',3)""> <img src="assets/thumb_up_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg">  <span id="count4">0</span></button><button>Comment</button><button>repost</button><button>Share</button></div>
+          <h2>Windows Vista Wallpaper reimagined</h2>
+          <img
+            class="post-media"
+            src="images/RDT_20260523_2259156403615149957293347.jpg"
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+            fetchpriority="low"
+            alt="Windows Vista wallpaper reimagined"
+          >
+          <div class="btns">
+            <button id="likebtn4" type="button" onclick="like('count4','likebtn4',3)">
+              <img src="assets/thumb_up_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" width="20" height="20" decoding="async" alt="">
+              <span id="count4">0</span>
+            </button>
+            <button type="button">Comment</button>
+            <button type="button">repost</button>
+            <button type="button">Share</button>
+          </div>
         </div>
-
         <hr>
 
         <div class="post">
           <span style="font-weight: bold;">r/Digital art</span><span style="padding: 10px;">10hr ago</span>
-          <h2>Took 10hrs to make this one</h3>
-          <br>
-          <img src="images/wallpaperflare.com_wallpaper (copy).jpg" width="100%"/>
-          <div class="btns"><button id="likebtn5" onclick="like('count5','likebtn5',4)""> <img src="assets/thumb_up_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg">  <span id="count5">0</span></button><button>Comment</button><button>repost</button><button>Share</button></div>
+          <h2>Took 10hrs to make this one</h2>
+          <img
+            class="post-media"
+            src="images/wallpaperflare.com_wallpaper%20(copy).jpg"
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+            fetchpriority="low"
+            alt="Digital art wallpaper"
+          >
+          <div class="btns">
+            <button id="likebtn5" type="button" onclick="like('count5','likebtn5',4)">
+              <img src="assets/thumb_up_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" width="20" height="20" decoding="async" alt="">
+              <span id="count5">0</span>
+            </button>
+            <button type="button">Comment</button>
+            <button type="button">repost</button>
+            <button type="button">Share</button>
+          </div>
         </div>
       </div>
     </main>
@@ -257,55 +331,38 @@ nav button {
   </div>
 
   <script>
+    const liked = [false, false, false, false, false];
 
-let liked = [false, false, false, false, false];
+    function like(countId, btnId, index) {
+      const num = document.getElementById(countId);
+      const btn = document.getElementById(btnId);
 
-function like(count, btnclr, index) {
-
-    var num = document.getElementById(count);
-    var btn = document.getElementById(btnclr);
-
-    if (liked[index]) {
-
+      if (liked[index]) {
         num.textContent = Number(num.textContent) - 1;
         liked[index] = false;
         btn.classList.remove('liked');
-
-    }
-    else {
-
+      } else {
         num.textContent = Number(num.textContent) + 1;
         liked[index] = true;
         btn.classList.add('liked');
-
+      }
     }
 
-}
     const themeToggle = document.getElementById("themeToggle");
 
     function applyTheme(theme) {
-
       document.body.classList.toggle("dark", theme === "dark");
-
-      themeToggle.textContent =
-        theme === "dark" ? " Light mode" : " Dark mode";
-
+      themeToggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
     }
 
     let savedTheme = localStorage.getItem("theme") || "light";
-
     applyTheme(savedTheme);
 
-    themeToggle.addEventListener("click", function() {
-
+    themeToggle.addEventListener("click", function () {
       savedTheme = savedTheme === "light" ? "dark" : "light";
-
       localStorage.setItem("theme", savedTheme);
-
       applyTheme(savedTheme);
-
     });
-
   </script>
 
 </body>
